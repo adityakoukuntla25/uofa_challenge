@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Play Studio">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Play Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <button id="homeBtn" class="icon-btn" hidden aria-label="Home">🏠</button>
+    <h1 id="gameTitle">✨ Play Studio ✨</h1>
+    <button id="resetBtn" class="icon-btn" hidden aria-label="Reset">🔄</button>
+  </header>
+
+  <main id="home" class="screen home-screen">
+    <p class="home-sub">Pick something fun to play!</p>
+    <div class="game-grid">
+      <button class="game-card" data-game="pizza" style="--card-color:#ffe1b0">
+        <span class="card-emoji">🍕</span><span>Pizza Maker</span>
+      </button>
+      <button class="game-card" data-game="dressup" style="--card-color:#ffd3e6">
+        <span class="card-emoji">👗</span><span>Dress Up</span>
+      </button>
+      <button class="game-card" data-game="makeup" style="--card-color:#e2d6ff">
+        <span class="card-emoji">💄</span><span>Makeup Studio</span>
+      </button>
+      <button class="game-card" data-game="coloring" style="--card-color:#c7f0ff">
+        <span class="card-emoji">🎨</span><span>Coloring Book</span>
+      </button>
+    </div>
+  </main>
+
+  <section id="pizza" class="screen game-screen" hidden>
+    <div class="play-area pizza-area">
+      <div class="pizza-plate">
+        <div class="pizza-base" id="pizzaBase">
+          <div class="sauce-layer" id="sauceLayer"></div>
+          <div class="cheese-layer" id="cheeseLayer"></div>
+          <div class="toppings-layer" id="toppingsLayer"></div>
+          <div class="baked-overlay" id="bakedOverlay"></div>
+        </div>
+      </div>
+      <div class="pizza-actions">
+        <button class="action-btn" id="sauceBtn">🍅 Sauce</button>
+        <button class="action-btn" id="cheeseToggleBtn">🧀 Cheese</button>
+        <button class="action-btn bake-btn" id="bakeBtn">🔥 Bake!</button>
+      </div>
+    </div>
+    <p class="hint">Drag toppings onto your pizza 👇</p>
+    <div class="palette" id="pizzaPalette"></div>
+  </section>
+
+  <section id="dressup" class="screen game-screen" hidden>
+    <div class="play-area dressup-area">
+      <div class="character" id="character">
+        <div class="char-slot hat-slot" data-slot="hat" id="slotHat"></div>
+        <div class="char-head" id="charHead">
+          <div class="char-eyes"><span></span><span></span></div>
+          <div class="char-smile"></div>
+        </div>
+        <div class="char-slot accessory-slot" data-slot="accessory" id="slotAccessory"></div>
+        <div class="char-body-base" id="charBodyBase">
+          <div class="char-slot top-slot" data-slot="top" id="slotTop"></div>
+          <div class="char-slot bottom-slot" data-slot="bottom" id="slotBottom"></div>
+        </div>
+        <div class="char-slot shoes-slot" data-slot="shoes" id="slotShoes"></div>
+      </div>
+    </div>
+    <div class="palette-tabs" id="dressupTabs"></div>
+    <p class="hint">Drag clothes onto the matching spot 👇</p>
+    <div class="palette" id="dressupPalette"></div>
+  </section>
+
+  <section id="makeup" class="screen game-screen" hidden>
+    <div class="play-area makeup-area">
+      <div class="face-wrap">
+        <div class="face" id="face">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="hair" id="hair"></div>
+          <div class="skin" id="faceSkin">
+            <div class="eyebrow left"></div>
+            <div class="eyebrow right"></div>
+            <div class="eyelid left face-zone" data-zone="eyelid" data-fillable="true"></div>
+            <div class="eyelid right face-zone" data-zone="eyelid" data-fillable="true"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="cheek left face-zone" data-zone="cheek" data-fillable="true"></div>
+            <div class="cheek right face-zone" data-zone="cheek" data-fillable="true"></div>
+            <div class="nose"></div>
+            <div class="mouth face-zone" data-zone="mouth" data-fillable="true" id="mouth"></div>
+            <div class="sticker-layer face-zone" data-zone="sticker" data-fillable="true" id="stickerLayer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="skin-tones" id="skinTones"></div>
+    </div>
+    <div class="palette-tabs" id="makeupTabs"></div>
+    <p class="hint">Drag makeup onto the face 👇</p>
+    <div class="palette" id="makeupPalette"></div>
+  </section>
+
+  <section id="coloring" class="screen game-screen" hidden>
+    <div class="play-area coloring-area">
+      <div class="coloring-canvas" id="coloringCanvas"></div>
+      <div class="coloring-page-switch">
+        <button class="action-btn small" id="prevPage">◀</button>
+        <span id="pageLabel">Sunny Sky</span>
+        <button class="action-btn small" id="nextPage">▶</button>
+        <button class="action-btn small" id="clearColoring">🧹 Clear</button>
+      </div>
+    </div>
+    <p class="hint">Drag a color onto a shape, or tap a color then tap a shape 👇</p>
+    <div class="palette" id="colorPalette"></div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
